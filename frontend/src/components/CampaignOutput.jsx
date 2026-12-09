@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   Target, Copy, Check, Users, Send, Calendar, Eye, Download, Image as ImageIcon,
-  Sparkles, FileText, FileJson, Printer, AlertTriangle,
+  Sparkles, FileText, FileJson, Printer,
 } from "lucide-react";
 import { useApp } from "../state/AppState";
 import { exportJSON, exportMarkdown, exportPDF } from "../utils/exporters";
@@ -130,15 +130,6 @@ export default function CampaignOutput() {
 
         {c && !loading && (
           <div className="populated-result-view">
-            {campaignMeta?.source === "template" && (
-              <div className="warning-banner">
-                <AlertTriangle size={16} />
-                <span>
-                  {campaignMeta.warning || "The AI model was unavailable, so this is a generic template."} Click Generate again to retry.
-                </span>
-              </div>
-            )}
-
             {outputTab === "strategy" && (
               <div className="tab-pane-view">
                 <div className="hero-strategy-card">
