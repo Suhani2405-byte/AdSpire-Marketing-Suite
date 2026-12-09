@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import {
   Target, Copy, Check, Users, Send, Calendar, Eye, Download, Image as ImageIcon,
   Sparkles, FileText, FileJson, Printer,
@@ -24,21 +24,27 @@ function CopyButton({ text, id, copiedKey, onCopy }) {
   );
 }
 
-function StreamingView({ status, text }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (ref.current) ref.current.scrollTop = ref.current.scrollHeight;
-  }, [text]);
+function StreamingView({ text }) {
+  const len = text?.length || 0;
+  const stages = [
+    { label: "Strategy & Persona", active: len > 0 },
+    { label: "Ad Copy & A/B", active: len > 1800 },
+    { label: "Socials & Email", active: len > 4500 },
+    { label: "7-Day Plan", active: len > 7000 },
+  ];
+
   return (
     <div className="loading-workspace-state">
       <div className="pulsing-spinner"></div>
-      <h3>{status || "Generating..."}</h3>
-      <p className="stream-counter">{text ? `${text.length.toLocaleString()} characters written` : "Waiting for the first words..."}</p>
-      {text && (
-        <pre ref={ref} className="stream-preview">
-          {text}
-        </pre>
-      )}
+      <h3>Building Your Campaign...</h3>
+      <p className="stream-counter">Crafting your strategy, ad copy, social posts, and launch plan</p>
+      <div className="loading-stages">
+        {stages.map((stage) => (
+          <span key={stage.label} className={`loading-stage-pill ${stage.active ? "active" : ""}`}>
+            {stage.active ? <Check size={12} /> : <Sparkles size={12} />} {stage.label}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -126,7 +132,7 @@ export default function CampaignOutput() {
           </div>
         )}
 
-        {loading && <StreamingView status={streamStatus} text={streamText} />}
+        {loading && <StreamingView text={streamText} />}
 
         {c && !loading && (
           <div className="populated-result-view">
